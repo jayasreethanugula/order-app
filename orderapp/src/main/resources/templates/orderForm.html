@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Order Form</title>
+    <style>
+        body { font-family: Arial; text-align: center; }
+        form { border: 1px solid gray; padding: 20px; display: inline-block; }
+        input { margin: 5px; padding: 5px; }
+        span { color: red; font-size: 12px; }
+    </style>
+</head>
+
+<body>
+
+<h2>Add Order</h2>
+
+<form th:action="@{/save}" th:object="${order}" method="post">
+
+    Customer Name:
+    <input type="text" th:field="*{customerName}" />
+    <span th:errors="*{customerName}"></span>
+    <br><br>
+
+    Product Name:
+    <input type="text" th:field="*{productName}" />
+    <span th:errors="*{productName}"></span>
+    <br><br>
+
+    Quantity:
+    <input type="number" th:field="*{quantity}" />
+    <span th:errors="*{quantity}"></span>
+    <br><br>
+
+    Price:
+    <input type="number" th:field="*{price}" />
+    <span th:errors="*{price}"></span>
+    <br><br>
+
+    <button type="submit">Save Order</button>
+
+</form>
+
+</body>
+</html>
